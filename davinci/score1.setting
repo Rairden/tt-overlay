@@ -1,0 +1,353 @@
+{
+	Tools = ordered() {
+		MASTER_CONTROLS = Transform {
+			CtrlWZoom = false,
+			NameSet = true,
+			TileColor = { R = 0.8, G = 0.1, B = 0.2 },
+			UserControls = ordered() {
+				TopName = { INP_DataType = "Text", INPID_InputControl = "TextEditControl", LINKS_Name = "Top Player Name", },
+				BottomName = { INP_DataType = "Text", INPID_InputControl = "TextEditControl", LINKS_Name = "Bottom Player Name", },
+				TopSets = { INP_DataType = "Number", INPID_InputControl = "SliderControl", INP_Integer = true, INP_MinAllowed = 0, INP_MaxScale = 7, LINKS_Name = "Top Sets", },
+				BottomSets = { INP_DataType = "Number", INPID_InputControl = "SliderControl", INP_Integer = true, INP_MinAllowed = 0, INP_MaxScale = 7, LINKS_Name = "Bottom Sets", },
+				TopPoints = { INP_DataType = "Number", INPID_InputControl = "SliderControl", INP_Integer = true, INP_MinAllowed = 0, INP_MaxScale = 21, LINKS_Name = "Top Points", },
+				BottomPoints = { INP_DataType = "Number", INPID_InputControl = "SliderControl", INP_Integer = true, INP_MinAllowed = 0, INP_MaxScale = 21, LINKS_Name = "Bottom Points", },
+				FirstServer = {
+					INP_Integer = true,
+					INP_DataType = "Number",
+					INPID_InputControl = "ComboControl",
+					CC_LabelPosition = "Horizontal",
+					CCS_AddString = "Top Player",
+					{ CCS_AddString = "Bottom Player", },
+					INP_Default = 0,
+					LINKS_Name = "First Server of Game",
+				},
+				ServeOverride = {
+					INP_Integer = true,
+					INP_DataType = "Number",
+					INPID_InputControl = "ComboControl",
+					CC_LabelPosition = "Horizontal",
+					CCS_AddString = "Auto (Calculates off Points)",
+					{ CCS_AddString = "Force Top Player", },
+					{ CCS_AddString = "Force Bottom Player", },
+					{ CCS_AddString = "Hide Indicator", },
+					INP_Default = 0,
+					LINKS_Name = "Serve Indicator Override",
+				},
+				TopServePos = {
+					INP_DefaultX = 0.222,
+					INP_DefaultY = 0.141,
+					INPID_InputControl = "OffsetControl",
+					INPID_PreviewControl = "CrosshairControl",
+					LINKS_Name = "Top Serve Pos",
+				},
+				BottomServePos = {
+					INP_DefaultX = 0.222,
+					INP_DefaultY = 0.099,
+					INPID_InputControl = "OffsetControl",
+					INPID_PreviewControl = "CrosshairControl",
+					LINKS_Name = "Bottom Serve Pos",
+				}
+			},
+			Inputs = {
+				TopName = Input { Value = "LIN SHIDONG", },
+				BottomName = Input { Value = "TRULS MOREGARD", },
+				TopSets = Input { Value = 0, },
+				BottomSets = Input { Value = 1, },
+				TopPoints = Input { Value = 4, },
+				BottomPoints = Input { Value = 4, },
+				FirstServer = Input { Value = 0, },
+				ServeOverride = Input { Value = 0, },
+				TopServePos = Input { Value = { 0.222, 0.141 }, },
+				BottomServePos = Input { Value = { 0.222, 0.099 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 660, -165 } },
+		},
+		BaseCanvas = Background {
+			Inputs = {
+				GlobalOut = Input { Value = 1000, },
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },["TopLeftAlpha"] = Input { Value = 0, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 0, 0 } },
+		},
+		RectNames = RectangleMask {
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = 0, },
+				Center = Input { Value = { 0.14, 0.12 }, },
+				Width = Input { Value = 0.18, },
+				Height = Input { Value = 0.10, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 110, -66 } },
+		},
+		BgNames = Background {
+			Inputs = {
+				GlobalOut = Input { Value = 1000, },
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				["TopLeftRed"] = Input { Value = 0.12, },
+				["TopLeftGreen"] = Input { Value = 0.12, },
+				["TopLeftBlue"] = Input { Value = 0.12, },
+				EffectMask = Input { SourceOp = "RectNames", Source = "Mask", }
+			},
+			ViewInfo = OperatorInfo { Pos = { 110, -33 } },
+		},
+		MergeNames = Merge {
+			Inputs = {
+				Background = Input { SourceOp = "BaseCanvas", Source = "Output", },
+				Foreground = Input { SourceOp = "BgNames", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+		},
+		RectSets = RectangleMask {
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = 0, },
+				Center = Input { Value = { 0.245, 0.12 }, },
+				Width = Input { Value = 0.03, },
+				Height = Input { Value = 0.10, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 220, -66 } },
+		},
+		BgSets = Background {
+			Inputs = {
+				GlobalOut = Input { Value = 1000, },
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				["TopLeftRed"] = Input { Value = 0.0, },
+				["TopLeftGreen"] = Input { Value = 0.46, },
+				["TopLeftBlue"] = Input { Value = 0.71, },
+				EffectMask = Input { SourceOp = "RectSets", Source = "Mask", }
+			},
+			ViewInfo = OperatorInfo { Pos = { 220, -33 } },
+		},
+		MergeSets = Merge {
+			Inputs = {
+				Background = Input { SourceOp = "MergeNames", Source = "Output", },
+				Foreground = Input { SourceOp = "BgSets", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 220, 0 } },
+		},
+		RectPoints = RectangleMask {
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = 0, },
+				Center = Input { Value = { 0.275, 0.12 }, },
+				Width = Input { Value = 0.03, },
+				Height = Input { Value = 0.10, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 330, -66 } },
+		},
+		BgPoints = Background {
+			Inputs = {
+				GlobalOut = Input { Value = 1000, },
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				["TopLeftRed"] = Input { Value = 0.08, },
+				["TopLeftGreen"] = Input { Value = 0.08, },
+				["TopLeftBlue"] = Input { Value = 0.08, },
+				EffectMask = Input { SourceOp = "RectPoints", Source = "Mask", }
+			},
+			ViewInfo = OperatorInfo { Pos = { 330, -33 } },
+		},
+		MergePoints = Merge {
+			Inputs = {
+				Background = Input { SourceOp = "MergeSets", Source = "Output", },
+				Foreground = Input { SourceOp = "BgPoints", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 330, 0 } },
+		},
+		RectDivider = RectangleMask {
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = 0, },
+				Center = Input { Value = { 0.17, 0.12 }, },
+				Width = Input { Value = 0.24, },
+				Height = Input { Value = 0.002, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 440, -66 } },
+		},
+		DividerLine = Background {
+			Inputs = {
+				GlobalOut = Input { Value = 1000, },
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },["TopLeftRed"] = Input { Value = 0.0, },
+				["TopLeftGreen"] = Input { Value = 0.0, },
+				["TopLeftBlue"] = Input { Value = 0.0, },
+				EffectMask = Input { SourceOp = "RectDivider", Source = "Mask", }
+			},
+			ViewInfo = OperatorInfo { Pos = { 440, -33 } },
+		},
+		MergeDivider = Merge {
+			Inputs = {
+				Background = Input { SourceOp = "MergePoints", Source = "Output", },
+				Foreground = Input { SourceOp = "DividerLine", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 440, 0 } },
+		},
+		TextTopName = TextPlus {
+			Inputs = {
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				StyledText = Input { Expression = "MASTER_CONTROLS.TopName", },
+				Size = Input { Value = 0.026, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 0, },
+				Center = Input { Value = { 0.06, 0.141 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 550, -33 } },
+		},
+		MergeTopName = Merge {
+			Inputs = {
+				Background = Input { SourceOp = "MergeDivider", Source = "Output", },
+				Foreground = Input { SourceOp = "TextTopName", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 550, 0 } },
+		},
+		TextBottomName = TextPlus {
+			Inputs = {
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				StyledText = Input { Expression = "MASTER_CONTROLS.BottomName", },
+				Size = Input { Value = 0.026, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 0, },
+				Center = Input { Value = { 0.06, 0.099 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 660, -33 } },
+		},
+		MergeBottomName = Merge {
+			Inputs = {
+				Background = Input { SourceOp = "MergeTopName", Source = "Output", },
+				Foreground = Input { SourceOp = "TextBottomName", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 660, 0 } },
+		},
+		TextTopSets = TextPlus {
+			Inputs = {
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				StyledText = Input { Expression = "tostring(MASTER_CONTROLS.TopSets)", },
+				Size = Input { Value = 0.030, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 2, },
+				Center = Input { Value = { 0.245, 0.141 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 770, -33 } },
+		},
+		MergeTopSets = Merge {
+			Inputs = {
+				Background = Input { SourceOp = "MergeBottomName", Source = "Output", },
+				Foreground = Input { SourceOp = "TextTopSets", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 770, 0 } },
+		},
+		TextBottomSets = TextPlus {
+			Inputs = {
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				StyledText = Input { Expression = "tostring(MASTER_CONTROLS.BottomSets)", },
+				Size = Input { Value = 0.030, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 2, },
+				Center = Input { Value = { 0.245, 0.099 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 880, -33 } },
+		},
+		MergeBottomSets = Merge {
+			Inputs = {
+				Background = Input { SourceOp = "MergeTopSets", Source = "Output", },
+				Foreground = Input { SourceOp = "TextBottomSets", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 880, 0 } },
+		},
+		TextTopPoints = TextPlus {
+			Inputs = {
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				StyledText = Input { Expression = "tostring(MASTER_CONTROLS.TopPoints)", },
+				Size = Input { Value = 0.030, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 2, },
+				Center = Input { Value = { 0.275, 0.141 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 990, -33 } },
+		},
+		MergeTopPoints = Merge {
+			Inputs = {
+				Background = Input { SourceOp = "MergeBottomSets", Source = "Output", },
+				Foreground = Input { SourceOp = "TextTopPoints", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 990, 0 } },
+		},
+		TextBottomPoints = TextPlus {
+			Inputs = {
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				StyledText = Input { Expression = "tostring(MASTER_CONTROLS.BottomPoints)", },
+				Size = Input { Value = 0.030, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 2, },
+				Center = Input { Value = { 0.275, 0.099 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1100, -33 } },
+		},
+		MergeBottomPoints = Merge {
+			Inputs = {
+				Background = Input { SourceOp = "MergeTopPoints", Source = "Output", },
+				Foreground = Input { SourceOp = "TextBottomPoints", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1100, 0 } },
+		},
+		ServeIndicator = TextPlus {
+			Inputs = {
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				StyledText = Input { Value = "◀", },
+				Size = Input { Value = 0.022, },
+				Center = Input {
+					Value = { 0.222, 0.141 },
+					Expression = "iif(MASTER_CONTROLS.ServeOverride == 1, MASTER_CONTROLS.TopServePos, iif(MASTER_CONTROLS.ServeOverride == 2, MASTER_CONTROLS.BottomServePos, iif(((iif((MASTER_CONTROLS.TopPoints+MASTER_CONTROLS.BottomPoints)<20, floor((MASTER_CONTROLS.TopPoints+MASTER_CONTROLS.BottomPoints)/2)%2, (MASTER_CONTROLS.TopPoints+MASTER_CONTROLS.BottomPoints)%2) + MASTER_CONTROLS.FirstServer) % 2) == 0, MASTER_CONTROLS.TopServePos, MASTER_CONTROLS.BottomServePos)))",
+				},
+				Blend = Input {
+					Value = 1.0,
+					Expression = "iif(MASTER_CONTROLS.ServeOverride == 3, 0, 1)",
+				},
+				Red1 = Input { Value = 0.0, },
+				Green1 = Input { Value = 0.8, },
+				Blue1 = Input { Value = 1.0, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1210, -33 } },
+		},
+		MergeServe = Merge {
+			Inputs = {
+				Background = Input { SourceOp = "MergeBottomPoints", Source = "Output", },
+				Foreground = Input { SourceOp = "ServeIndicator", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1210, 0 } },
+		}
+	}
+}
